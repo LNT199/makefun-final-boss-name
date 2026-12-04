@@ -1,22 +1,26 @@
-"""Name the Final Boss — entry generator.
+"""Final boss name entry.
 
-Writes the final boss name to the make.fun output file.
-The name is a single, original three-word title.
+A single original name for a video game's last boss, written out
+as the entry file with nothing added and nothing taken away.
 """
 
 import os
 
-# One original name for a video game's final boss (1-3 words).
+# The final boss name this entry proposes.
 ENTRY_TEXT = "The Polite Extinction"
 
 
+def entry_path():
+    """Return the path of the entry file, creating its folder first."""
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    return os.path.join(out_dir, "entry.txt")
+
+
 def main():
-    """Write the boss name to entry.txt and print it."""
-    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(output_dir, exist_ok=True)
-    path = os.path.join(output_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(ENTRY_TEXT)
+    """Write the entry name to entry.txt and show it on stdout."""
+    with open(entry_path(), "w", encoding="utf-8") as handle:
+        handle.write(ENTRY_TEXT)
     print(ENTRY_TEXT)
 
 
